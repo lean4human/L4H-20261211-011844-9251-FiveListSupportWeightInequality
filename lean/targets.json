@@ -24,6 +24,30 @@
           "value": "这个不等式是极值权重猜想在亏数为二时涉及有限个列表的子问，要求对所有符合条件的实数支撑权重给出统一下界。"
         }
       },
+      "review": {
+        "boundary_cases": "For one or two rows, the cardinality condition is automatic in the source and Lean natural subtraction gives zero. A minimal cover containing a zero-weight support has zero product. The sums and products use the finite support family at every allowed row count.",
+        "correspondence": {
+          "conclusion": "For every feasible vector in every allowed row count, the support polynomial is at least the square of one minus the exponential of negative one. This is the lower bound on the type S minimum stated on page 36.",
+          "correspondence": "The finite index type represents the row set and its powerset supplies the supports. Lean tests coverage at every row and inclusion-minimality against all subcollections. The minimum exists as described on page 30 and Theorem 7.11, so its lower bound is equivalent to the pointwise lower bound.",
+          "definitions": "Section 7.1, equation (22) on page 29 defines the polynomial as the sum of products over inclusion-minimal covers. Page 30 specifies the allowed supports and the feasible region for each number of rows from one through five.",
+          "hypotheses": "Every allowed support receives a nonnegative real weight. Each row has total incident weight one. Each cover made entirely of strictly positive supports contains at least the row count minus two members.",
+          "reviewer": "site-review-y72Du04aYd8ym6MSJL3gwBnLD4oCevvJyAW0AcODjKE",
+          "scope": "The frozen goal is the type S subquestion explicitly stated by the five authors. It can be evaluated directly on the feasible support vectors. The type T inequality and the sharp adjunction conjecture concern distinct expressions and are outside this goal.",
+          "source_statement": "The paragraph following Conjecture 8.3 on page 36 of arXiv 2612.00371v1 explicitly states the five-list lower bound as the remaining type S inequality. The same page states the joint reduction from the deficit-two case of Conjecture 8.2."
+        },
+        "dependencies": "The target imports Mathlib for finite sets, real arithmetic and the exponential function. The source correspondence uses the definitions in Section 7.1 and the existence of the minimum described there. The frozen proposition introduces no proof assumption from sharp adjunction.",
+        "domains": "The row count is a natural number between one and five. The support weights are real, and every hypothesis and objective term evaluates the weight function only on the allowed supports. A source vector extends to Lean by assigning arbitrary values elsewhere.",
+        "evidence": {
+          "audit_sha256": "c8f9ec9312a3cd9689b9a188ff5ab72082cb45fcb3cb93f5d6729c0a52e8dc8c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e3b9347fa65c374642e10f155a663859ab892ce3e09760a3ef3445ff821b1efa"
+        },
+        "nonvacuity": "For each allowed row count, give every singleton support weight one and every other support weight zero. All row sums are one. The only all-positive cover then contains every singleton and meets the size condition.",
+        "preparer": "site-publication-190b657a798dba14c91065ab412f42bff7d6997a",
+        "reviewer": "site-review-y72Du04aYd8ym6MSJL3gwBnLD4oCevvJyAW0AcODjKE",
+        "source_sha256": "0f1f78f618a3a86e775b30c9d19397a0500e551ede964385fdb858931ab3fe18",
+        "target_digest": "ed85a8af6de1fbb19dc0670c8fcaa56b733515b955c8e87ad8b7ccf64468f770"
+      },
       "source": {
         "authors": [
           "Julian Allagan",
@@ -38,7 +62,7 @@
         "revision": "190b657a798dba14c91065ab412f42bff7d6997a",
         "sha256": "0f1f78f618a3a86e775b30c9d19397a0500e551ede964385fdb858931ab3fe18"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ed85a8af6de1fbb19dc0670c8fcaa56b733515b955c8e87ad8b7ccf64468f770"
     }
   }
