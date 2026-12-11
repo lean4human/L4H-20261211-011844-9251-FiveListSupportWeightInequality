@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At a row count of one, the only allowed support is the singleton and the empty family fails to cover the sole row.",
+      "clause": "supports-and-cover",
+      "conclusion": "The cover predicate expresses that the union of the chosen supports contains every row, hence equals the full row set.",
+      "definitions": "The filtered powerset selects exactly the subsets of the row set with one, two or three elements. A cover contains a support through each row.",
+      "dependencies": "The encoding uses finite powersets, membership and cardinality, which are supplied by the Mathlib import.",
+      "hypotheses": "A support is required to be nonempty and to contain at most three rows. The family restriction on a cover is enforced where the cover predicate is used.",
+      "nonvacuity": "All singleton supports belong to the allowed family and together cover every finite row set in the specified range.",
+      "quantifiers": "Lean quantifies over each natural row count from one through five and tests coverage at every member of the finite row type.",
+      "scope_and_credit": "Page 29 defines coverage for an arbitrary index subset and page 30 restricts the supports. The frozen question takes the index subset to be the full row set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coordinate may be zero, including a coordinate for a support with more than one row. The equality still applies to every row.",
+      "clause": "nonnegative-unit-rows",
+      "conclusion": "The two hypotheses reproduce the nonnegativity and row normalization in the definition of the feasible region on page 30.",
+      "definitions": "The row sum is the finite sum over the allowed supports containing that row. The value of each allowed coordinate is a real number.",
+      "dependencies": "The row filter implements incidence using finite-set membership and Lean sums its values in the real numbers.",
+      "hypotheses": "Every allowed coordinate is nonnegative and every row sum is exactly one. Values on subsets excluded from the support family are unused.",
+      "nonvacuity": "Setting the singleton coordinates to one and all other coordinates to zero satisfies nonnegativity and every row equation.",
+      "quantifiers": "Lean quantifies over every real-valued weight function, then imposes one nonnegativity requirement for each support and one row sum for each row.",
+      "scope_and_credit": "These are the constraints of the authors’ type S feasible region on page 30, defined for each permitted number of rows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one or two rows, the integer bound is nonpositive and the natural-number bound is zero. Both versions hold automatically in those cases.",
+      "clause": "positive-cover-size",
+      "conclusion": "The cover cardinality must be at least the row count minus two, with the order in the Lean inequality placing the lower bound first.",
+      "definitions": "Membership in the powerset of the support family selects all subfamilies of allowed supports. The cardinality counts supports in the chosen subfamily.",
+      "dependencies": "The Lean cover predicate and the filtered family of supports fix the domain before the cardinality comparison is evaluated.",
+      "hypotheses": "The size restriction applies when each member of a cover is strictly positive. A cover with a zero-weight member does not trigger this restriction.",
+      "nonvacuity": "With unit singleton masses and zero elsewhere, any cover consisting of positive supports contains every singleton and meets the size bound.",
+      "quantifiers": "For every subfamily of the allowed supports, Lean tests whether it covers the row set and whether each member has strictly positive weight.",
+      "scope_and_credit": "The restriction is from the type S definition before Theorem 7.11 and is independent of the sharp adjunction inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every product containing a zero-weight support is zero. The domain has at least one row, so the empty family cannot contribute as a cover.",
+      "clause": "minimal-cover-polynomial",
+      "conclusion": "The finite sum of products is the polynomial of equation (22) evaluated on the full row set.",
+      "definitions": "A cover is inclusion-minimal when every subfamily that still covers equals the cover itself. Each objective term is the product of the member weights.",
+      "dependencies": "Finite powersets enumerate all subfamilies and the real finite sum and product compute the polynomial from the same support function.",
+      "hypotheses": "The supports in each term belong to the allowed support family. Minimality is evaluated on the family of allowed supports, regardless of its weights.",
+      "nonvacuity": "The collection of all singleton supports is an inclusion-minimal cover, so the polynomial sums over a nonempty family for every allowed row count.",
+      "quantifiers": "Lean checks minimality against every subfamily of each covering family and sums over every cover that passes this test.",
+      "scope_and_credit": "Equation (22) on page 29 defines this polynomial. Taking the index subset to be the full row set gives the expression in the type S minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The row-count endpoints are included and equality is allowed. The original minimum ranges over a finite collection of nonempty compact feasible domains.",
+      "clause": "universal-lower-bound",
+      "conclusion": "Lean puts the square of the real constant on the left of the less-than-or-equal relation and the support polynomial on the right, giving the requested lower bound.",
+      "definitions": "Section 7.1 defines the type S minimum over those row counts and admissible vectors. The exponential constant agrees with the definition on page 1.",
+      "dependencies": "The original lower-bound question and its equivalent five-row formulation use Section 7.1. The later sharp adjunction conjecture supplies no assumption to the Lean target.",
+      "hypotheses": "The conclusion depends on the support restrictions, row normalization and positive-cover size condition. Every other coordinate of the Lean function is irrelevant.",
+      "nonvacuity": "Each feasible region contains the vector of unit singleton masses, and the polynomial is continuous, so the minimum formulation and the pointwise formulation have the same meaning.",
+      "quantifiers": "Lean asserts a single lower bound for every allowed row count and every weight function satisfying all feasibility conditions.",
+      "scope_and_credit": "All five source authors explicitly state the type S inequality after Conjecture 8.3. Theorem 7.11 relates it to the deficit-two case of Conjecture 8.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source threshold at one or two rows is negative or zero. Lean truncates subtraction to zero in those cases, preserving the condition.",
+      "clause": "zero-weights-and-small-r",
+      "conclusion": "A zero factor makes the associated product zero, and the size condition at one or two rows reduces to an automatic comparison.",
+      "definitions": "A zero-weight support is a coordinate equal to zero. The size threshold in the Lean implication subtracts two in the natural numbers.",
+      "dependencies": "Both observations follow from the nonnegativity premise, the natural cardinality comparison and the ordinary real product in the frozen target.",
+      "hypotheses": "Nonnegativity allows zero and the size restriction assumes strict positivity for every support in the particular cover under consideration.",
+      "nonvacuity": "Unit mass on each singleton and zero on every other support yields a feasible vector at each boundary row count and throughout the range.",
+      "quantifiers": "The zero-weight observation applies to each minimal cover containing such a member. The boundary observation applies to both allowed row counts at most two.",
+      "scope_and_credit": "These observations explicate the definition of the feasible region on page 30 and the polynomial in equation (22) on page 29.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e3b9347fa65c374642e10f155a663859ab892ce3e09760a3ef3445ff821b1efa",
+  "repository": "lean4human/L4H-20261211-011844-9251-FiveListSupportWeightInequality",
+  "reviewer_operation": "site-review-y72Du04aYd8ym6MSJL3gwBnLD4oCevvJyAW0AcODjKE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original inequality appears in Section 8 on page 36 of arXiv 2612.00371v1, after Conjecture 8.3. The definition of the constant on page 1, equation (22) on page 29, and the support and feasible-vector definitions on page 30 account for every component. The frozen manuscript and Lean agree on the full row range, allowed support sizes, nonnegativity, row sums, positive-cover size condition, inclusion-minimal cover polynomial, and direction of the lower bound. Theorem 7.11 gives the equivalent restriction to exactly five rows. This is the identified type S subquestion of the deficit-two extremal weight conjecture, posed by the paper’s five authors.",
+  "source_digest": "0f1f78f618a3a86e775b30c9d19397a0500e551ede964385fdb858931ab3fe18",
+  "target_id": "proposition"
+}
